@@ -8,9 +8,9 @@ permissions:
 jobs:
   precos:
     runs-on: ubuntu-latest
-    defaults:
+        defaults:
       run:
-        working-directory: painel2-camisas
+        working-directory: painel2-camisas/painel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
