@@ -1,14 +1,14 @@
 name: Atualizar preços
 on:
   schedule:
-    - cron: "0 9 * * *"   # 6h da manhã em Brasília
+    - cron: "0 9 * * *"
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   precos:
     runs-on: ubuntu-latest
-        defaults:
+    defaults:
       run:
         working-directory: painel2-camisas/painel
     steps:
