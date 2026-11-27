@@ -1,1 +1,41 @@
-{}
+{
+ "avai-iii-2026": {
+  "futfanatics": {
+   "historico": [],
+   "erro": "preço não encontrado na página"
+  }
+ },
+ "santos-iii-2627": {
+  "centauro": {
+   "historico": [],
+   "erro": "HTTP 403"
+  },
+  "magalu": {
+   "historico": [],
+   "erro": "HTTP 403"
+  }
+ },
+ "tottenham-iii-2627": {
+  "nike": {
+   "historico": [],
+   "erro": "HTTP 403"
+  }
+ },
+ "real-madrid-iii-2627": {
+  "adidas": {
+   "historico": [],
+   "erro": "HTTPSConnectionPool(host='www.adidas.com.br', port=443): Read timed out. (read t"
+  }
+ },
+ "man-city-ii-2627": {
+  "centauro": {
+   "historico": [],
+   "erro": "HTTP 403"
+  },
+  "magalu": {
+   "historico": [],
+   "erro": "HTTP 403"
+  }
+ },
+ "_atualizado": "2026-11-27T01:36+00:00"
+}
