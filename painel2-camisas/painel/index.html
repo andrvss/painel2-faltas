@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camisas na mira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F2F4F7;--cartao:#fff;--tinta:#14213D;--mudo:#5B667A;--linha:#D5DAE3;--queda:#C8102E;--alta:#14213D}
+@media (prefers-color-scheme:dark){:root{--papel:#0E1424;--cartao:#161E33;--tinta:#EEF1F7;--mudo:#9AA5BC;--linha:#2A3550;--queda:#FF6B7F;--alta:#EEF1F7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 56px}
+h1{font:700 44px/1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+.sub{color:var(--mudo);margin:0 0 28px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--cartao);border:1px solid var(--linha);border-radius:6px;padding:20px}
+.card h2{font:600 20px/1.2 "Barlow Condensed",sans-serif;margin:0 0 14px}
+.preco{font:700 56px/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em}
+.onde{color:var(--mudo);margin:2px 0 4px}
+.var{font-weight:500;min-height:24px}.var.cai{color:var(--queda)}.var.sobe{color:var(--alta)}
+ul{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--linha)}
+li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}
+li a{color:inherit}li small{color:var(--mudo)}
+.filtro{width:100%;max-width:420px;margin:0 0 20px;padding:10px 12px;font:inherit;color:inherit;background:var(--cartao);border:1px solid var(--linha);border-radius:6px}
+.meta{color:var(--mudo);font-size:15px}.meta.ok{color:var(--queda);font-weight:500}
+.vazio{color:var(--mudo)}
+a:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Camisas na mira</h1>
+<p class="sub" id="sub">Carregando preços…</p>
+<input class="filtro" id="q" type="search" placeholder="Filtrar por time, marca ou loja" aria-label="Filtrar camisas">
+<div class="grade" id="grade"></div>
+</main>
+<script>
+const LOJAS={futfanatics:"Futfanatics",nike:"Nike",adidas:"adidas",centauro:"Centauro",netshoes:"Netshoes",magalu:"Magalu",puma:"Puma"};
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dia=d=>d.split("-").reverse().slice(0,2).join("/");
+const get=f=>fetch(f+"?v="+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}));
+
+function linhas(c,P){
+  const out=[], p=P[c.id]||{};
+  for(const [k,url] of Object.entries(c.lojas||{})){
+    const e=p[k]||{}, h=e.historico||[], u=h[h.length-1], a=h[h.length-2];
+    out.push({k,url,preco:u?u[1]:null,data:u?u[0]:null,antes:a?a[1]:null,erro:e.erro});
+  }
+  for(const [k,m] of Object.entries(c.manual||{}))
+    out.push({k,url:m.url,preco:m.preco,data:m.data,manual:true});
+  return out.sort((x,y)=>(x.preco??1e9)-(y.preco??1e9));
+}
+
+function card(c,P){
+  const l=linhas(c,P), b=l.find(x=>x.preco!=null);
+  let topo='<p class="vazio">Ainda sem preço. Aguarde a próxima atualização ou digite um preço manual.</p>';
+  if(b){
+    const d=b.antes!=null?b.preco-b.antes:0;
+    const v=d?`<div class="var ${d<0?"cai":"sobe"}">${d<0?"▼ caiu":"▲ subiu"} ${brl(Math.abs(d))} desde a leitura anterior</div>`:'<div class="var"></div>';
+    topo=`<div class="preco">${brl(b.preco)}</div><div class="onde">menor preço, na ${LOJAS[b.k]||b.k}</div>${v}`;
+  }
+  const itens=l.map(x=>{
+    const nome=`<a href="${x.url}" target="_blank" rel="noopener">${LOJAS[x.k]||x.k}</a>`;
+    if(x.preco==null) return `<li>${nome}<small>${x.manual?"preço manual não preenchido":"sem leitura"+(x.erro?` (${x.erro})`:"")}</small></li>`;
+    return `<li>${nome}<span>${brl(x.preco)} <small>${x.manual?"manual, ":""}${dia(x.data)}</small></span></li>`;
+  }).join("");
+  const ok=b&&c.alvo&&b.preco<=c.alvo;
+  const info=[c.tamanho&&"tamanho "+c.tamanho,c.alvo&&"meta "+brl(c.alvo)+(ok?" atingida":"")].filter(Boolean).join(", ");
+  return `<article class="card"><h2>${c.nome}</h2>${topo}${info?`<div class="meta${ok?" ok":""}">${info}</div>`:""}<ul>${itens}</ul></article>`;
+}
+
+(async()=>{
+  const [S,P]=await Promise.all([get("shirts.json"),get("prices.json")]);
+  const q=document.getElementById("q"), grade=document.getElementById("grade");
+  const desenhar=()=>{const f=q.value.trim().toLowerCase();
+    grade.innerHTML=(S.camisas||[]).filter(c=>!f||(c.nome+" "+Object.keys({...c.lojas,...c.manual}).join(" ")).toLowerCase().includes(f)).map(c=>card(c,P)).join("")||'<p class="vazio">Nenhuma camisa encontrada.</p>';};
+  q.addEventListener("input",desenhar); desenhar();
+  document.getElementById("sub").textContent=P._atualizado
+    ?"Última atualização: "+new Date(P._atualizado).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})
+    :"Nenhuma leitura ainda. Rode a atualização no GitHub para preencher.";
+})();
+</script>
+</body>
+</html>

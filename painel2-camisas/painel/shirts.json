@@ -1,0 +1,67 @@
+{
+ "camisas": [
+  {
+   "id": "avai-iii-2026",
+   "nome": "Avaí III 2026 (Volt)",
+   "lojas": {
+    "futfanatics": "https://www.futfanatics.com.br/camisa-volt-avai-iii-2026"
+   }
+  },
+  {
+   "id": "santos-iii-2627",
+   "nome": "Santos III 26/27 Umbro torcedor",
+   "lojas": {
+    "centauro": "https://www.centauro.com.br/camisa-do-santos-iii-2026-27-umbro-torcedor-masculina-9976BS.html",
+    "magalu": "https://www.magazineluiza.com.br/camisa-santos-iii-26-27-s-n-torcedor-umbro-masculina/p/kfejfc1376/es/emti/?seller_id=netshoes"
+   },
+   "manual": {
+    "netshoes": {
+     "url": "https://www.netshoes.com.br/p/camisa-santos-iii-2627-sn-torcedor-umbro-masculina-preto+branco-SID-021G-026",
+     "preco": null,
+     "data": null
+    }
+   }
+  },
+  {
+   "id": "tottenham-iii-2627",
+   "nome": "Tottenham III 26/27 Nike torcedor pro",
+   "lojas": {
+    "nike": "https://www.nike.com.br/camisa-tottenham-nike-iii-202627-torcedor-pro-masculina-110068.html"
+   },
+   "manual": {
+    "netshoes": {
+     "url": "https://www.netshoes.com.br/p/camisa-tottenham-nike-iii-202627-torcedor-pro-masculina-roxo-SGL-06HP-198",
+     "preco": null,
+     "data": null
+    }
+   }
+  },
+  {
+   "id": "real-madrid-iii-2627",
+   "nome": "Real Madrid III 26/27 adidas",
+   "lojas": {
+    "adidas": "https://www.adidas.com.br/camisa-iii-real-madrid-26-27/IA7520.html"
+   }
+  },
+  {
+   "id": "man-city-ii-2627",
+   "nome": "Manchester City II (away) 26/27 Puma torcedor",
+   "lojas": {
+    "centauro": "https://www.centauro.com.br/camisa-manchester-city-ii-2026-27-puma-torcedor-masculina-9977C9.html",
+    "magalu": "https://www.magazineluiza.com.br/camisa-manchester-city-away-26-27-s-n-torcedor-puma-masculina/p/bc0f37dj40/es/emti/?seller_id=netshoes"
+   }
+  },
+  {
+   "id": "argentina-2006-messi",
+   "nome": "Argentina home 2006 Messi nº 19 adidas",
+   "lojas": {},
+   "manual": {
+    "netshoes": {
+     "url": "https://www.netshoes.com.br/p/camisa-selecao-argentina-home-2006-messi-n19-adidas-masculina-branco-FBA-8387-014",
+     "preco": null,
+     "data": null
+    }
+   }
+  }
+ ]
+}
