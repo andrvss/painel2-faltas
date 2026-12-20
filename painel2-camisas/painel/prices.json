@@ -24,7 +24,7 @@
  "real-madrid-iii-2627": {
   "adidas": {
    "historico": [],
-   "erro": "HTTP 403"
+   "erro": "HTTPSConnectionPool(host='www.adidas.com.br', port=443): Read timed out. (read t"
   }
  },
  "man-city-ii-2627": {
@@ -37,5 +37,5 @@
    "erro": "HTTP 403"
   }
  },
- "_atualizado": "2026-12-19T14:53+00:00"
+ "_atualizado": "2026-12-20T15:04+00:00"
 }
